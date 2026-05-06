@@ -1,0 +1,68 @@
+def dfs(visited, graph, node):
+    if node not in visited:
+        print(node, end=" ")
+        visited.add(node)
+        for neighbour in graph[node]:
+            dfs(visited, graph, neighbour)
+
+
+def bfs(visited, graph, node):
+    queue = []
+
+    visited.add(node)
+    queue.append(node)
+
+    while queue:
+        s = queue.pop(0)
+        print(s, end=" ")
+
+        for neighbour in graph[s]:
+            if neighbour not in visited:
+                visited.add(neighbour)
+                queue.append(neighbour)
+
+# Take number of nodes
+n = int(input("Enter number of nodes: "))
+
+graph = {}
+
+for i in range(n):
+    node = int(input("Enter node: "))
+    neighbours = list(map(int, input(f"Enter neighbours of {node} (space-separated): ").split()))
+    graph[node] = neighbours
+
+# Input starting node
+start = int(input("Enter starting node: "))
+
+# Check if start exists
+if start not in graph:
+    print("Error: Starting node not in graph!")
+else:
+    print("\nDFS Traversal:")
+    dfs(set(), graph, start)
+
+    print("\nBFS Traversal:")
+    bfs(set(), graph, start)
+
+# def main():
+#     graph = {
+#         1: [2, 3],
+#         2: [4, 5],
+#         3: [6],
+#         4: [],
+#         5: [],
+#         6: []
+#     }
+
+#     visited1 = set()
+#     visited2 = set()
+
+#     print("DFS Traversal:")
+#     dfs(visited1, graph, 1)
+
+#     print("\nBFS Traversal:")
+#     bfs(visited2, graph, 1)
+
+
+# if __name__ == "__main__":
+#     main()

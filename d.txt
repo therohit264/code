@@ -1,0 +1,54 @@
+/--- Dijkstra algorithm ----/
+import heapq
+
+
+def dijkstra(graph, start):
+    # store shortest distance to each node
+    dist = {node: float('inf') for node in graph}
+
+    # starting node distance = 0
+    dist[start] = 0
+
+    # min heap (distance, node)
+    heap = [(0, start)]
+
+    while heap:
+        d, node = heapq.heappop(heap)
+
+        # skip outdated heap entry
+        if d > dist[node]:
+            continue
+
+        # check neighbors
+        for neighbor, weight in graph[node]:
+            new_dist = d + weight
+
+            # if shorter path found
+            if new_dist < dist[neighbor]:
+                dist[neighbor] = new_dist
+                heapq.heappush(heap, (new_dist, neighbor))
+
+    return dist
+
+
+# Graph input
+graph = {
+    'A': [('B', 1), ('C', 4)],
+    'B': [('A', 1), ('C', 2), ('D', 5)],
+    'C': [('A', 4), ('B', 2), ('D', 1)],
+    'D': [('B', 5), ('C', 1)]
+}
+
+# Start node
+start = 'A'
+
+# Run algorithm
+result = dijkstra(graph, start)
+
+# Print shortest distances
+print("Shortest distances from", start)
+
+for node in result:
+    print(start, "->", node, "=", result[node])
+
+

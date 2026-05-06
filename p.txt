@@ -1,0 +1,46 @@
+
+/------ prims algorithm -------/
+import heapq
+
+def prim(graph, start):
+    visited = set()
+
+    # (weight, current_node, parent)
+    min_heap = [(0, start, None)]
+
+    mst = []
+    total_cost = 0
+
+    while min_heap:
+        weight, node, parent = heapq.heappop(min_heap)
+
+        if node in visited:
+            continue
+
+        visited.add(node)
+        total_cost += weight
+
+        if parent is not None:
+            mst.append((parent, node, weight))
+
+        for neighbor, cost in graph[node]:
+            if neighbor not in visited:
+                heapq.heappush(min_heap, (cost, neighbor, node))
+
+    return mst, total_cost
+
+
+graph = {
+    'A': [('B',2), ('C',6), ('D',3)],
+    'B': [('A',2), ('D',8)],
+    'C': [('A',6), ('D',5)],
+    'D': [('A',3), ('B',8), ('C',5)]
+}
+
+mst, cost = prim(graph, 'A')
+
+print("MST Edges:")
+for u, v, w in mst:
+    print(u, "-", v, "=", w)
+
+print("Total Cost:", cost)
